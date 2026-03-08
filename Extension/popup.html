@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Cost Optimizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Prompt Cost Optimizer</h1>
+        <p>Local prompt analysis, optimization, and pricing estimates.</p>
+      </header>
+
+      <section class="panel">
+        <label for="prompt" class="label">Prompt</label>
+        <textarea
+          id="prompt"
+          placeholder="Type or import a prompt from the active page..."
+          spellcheck="false"
+        ></textarea>
+
+        <div class="controls">
+          <label for="model" class="label inline">Primary model</label>
+          <select id="model"></select>
+          <div class="stat">
+            Live tokens: <strong id="tokenCount">0</strong>
+          </div>
+        </div>
+
+        <div class="buttonRow">
+          <button id="analyze" type="button">Analyze</button>
+          <button id="replace" type="button">Replace Prompt in Page</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Warnings</h2>
+        <ul id="warnings" class="warnings"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Optimized Prompt</h2>
+        <textarea id="optimizedPrompt" readonly></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>Prompt Diff</h2>
+        <div id="diffPanel" class="diffPanel"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Model Cost Comparison</h2>
+        <div class="tableWrap">
+          <table id="costTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Input Tokens</th>
+                <th>Output Tokens</th>
+                <th>Context Window</th>
+                <th>Cost / Request</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
